@@ -1,23 +1,24 @@
-Mandarin Lab 2.6.1 — Ajustes de escritura y reconocimiento
+Mandarin Lab 2.6.2 — Estabilidad de audio y práctica oral sin servicios externos
 
 Cambios:
-- Centrado explícito del campo de respuesta en Escritura para navegador y PWA.
-- Pausa breve después de cerrar una sesión WebKit antes de iniciar la siguiente.
-- Tiempo máximo de 15 segundos para sesiones de Safari que se quedan en audiostart sin emitir resultado/error/end.
-- Cierre controlado y liberación de emergencia si Safari no emite end.
-- Nuevos eventos de diagnóstico para sesiones atascadas.
-- Se conserva el catálogo y los filtros de la versión 2.6.0.
+- Mejor gestión de SpeechSynthesis en Safari/iOS: actualiza la lista de voces, prioriza voces zh-CN disponibles y registra estados de inicio/finalización.
+- Evita cancelar innecesariamente la cola de voz cuando no existe una reproducción activa.
+- Mensajes de error de audio más claros y orientados al usuario.
+- Reconocimiento nativo conserva SpeechRecognition/webkitSpeechRecognition.
+- Tiempo de espera reducido a 10 segundos para evitar que el usuario quede esperando demasiado.
+- Si el navegador no devuelve transcripción o no ofrece reconocimiento, aparece una alternativa de autoevaluación manual.
+- La autoevaluación registra la valoración del estudiante, pero no se presenta como reconocimiento automático ni como medición fonética.
+- Se conservan filtros, catálogo, progreso y corrección de alineación de Escritura de 2.6.1.
 
-Diagnóstico de origen:
-El registro de Safari macOS llega hasta audiostart y no contiene soundstart, speechstart, result, error ni end. Esto indica que Safari inicia la sesión de audio pero no completa el reconocimiento en esa prueba; por sí solo no demuestra un problema de permisos.
-
-Importante:
-Este parche añade recuperación y diagnóstico para evitar que una sesión bloqueada impida intentos posteriores. La disponibilidad del servicio SpeechRecognition sigue dependiendo de Safari/WebKit y de su servicio de reconocimiento.
-Exporta una copia de seguridad desde Ajustes y datos antes de publicar.
+Limitaciones conocidas:
+- No se añade ningún servicio externo ni procesamiento remoto.
+- SpeechRecognition depende de Safari/WebKit y del servicio nativo disponible en el dispositivo. La aplicación no puede garantizar transcripción automática si el navegador inicia la captura pero no entrega resultados.
+- La voz china depende de las voces instaladas/activadas en iOS/macOS. Si no hay una voz compatible, el sistema puede no reproducir audio.
+- El diagnóstico técnico continúa disponible en escritorio si está habilitado; en iPhone la experiencia se comunica mediante estados visibles y autoevaluación.
 
 Publicación:
 1. Descomprime el ZIP.
-2. Sube el contenido de la carpeta mandarin-lab-2.6.1 a la raíz de GitHub Pages.
+2. Sube el contenido de la carpeta mandarin-lab-2.6.2 a la raíz de GitHub Pages.
 3. Publica juntos index.html, sw.js, manifest.webmanifest e icon.svg.
-4. Comprueba que el pie muestre 2.6.1.
-5. Prueba tres reconocimientos seguidos de la misma palabra y guarda el diagnóstico si vuelve a fallar.
+4. Comprueba que la versión visible sea 2.6.2.
+5. En iPhone, prueba primero Escuchar modelo y después Repetir y reconocer. Si no hay transcripción tras 10 segundos, verifica que aparece la autoevaluación manual.
